@@ -1,0 +1,889 @@
+<!DOCTYPE html>
+<html lang="ja" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>岩田株式会社様 建設業許可・助成金プロジェクト共有ダッシュボード</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts Inter & Noto Sans JP -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+JP:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'Noto Sans JP', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#f0f7ff',
+                            100: '#e0effe',
+                            500: '#0284c7',
+                            600: '#0369a1',
+                            700: '#075985',
+                            800: '#0c4a6e',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Inter', 'Noto Sans JP', sans-serif;
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col transition-colors duration-300">
+
+    <!-- Header/Navigation -->
+    <header class="bg-white border-b border-slate-200 sticky top-0 z-40 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center space-x-3">
+                    <div class="bg-brand-600 text-white p-2 rounded-lg flex items-center justify-center shadow-md">
+                        <i class="fa-solid fa-hard-hat text-lg"></i>
+                    </div>
+                    <div>
+                        <h1 class="text-lg font-bold text-slate-900 leading-tight">岩田株式会社 様</h1>
+                        <p class="text-xs text-slate-500 font-medium">建設業許可 & 助成金活用プロジェクト共有ポータル</p>
+                    </div>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800">
+                        <span class="w-1.5 h-1.5 mr-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+                        進捗管理中
+                    </span>
+                    <div class="text-xs text-right hidden md:block">
+                        <p class="text-slate-500">ミーティング日: 2026年6月15日</p>
+                        <p class="text-slate-800 font-medium">現在日付: 2026年6月22日</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Workspace -->
+    <main class="flex-grow max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 w-full">
+        
+
+        <!-- KPI / Progress Overview -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+            <!-- Card 1: Task Completion -->
+            <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex items-center justify-between">
+                <div>
+                    <p class="text-xs font-semibold text-slate-500 uppercase tracking-wider">ToDo 完了率</p>
+                    <h3 class="text-2xl font-bold text-slate-800 mt-1" id="kpi-todo-pct">0%</h3>
+                    <div class="w-28 bg-slate-100 rounded-full h-1.5 mt-2">
+                        <div class="bg-brand-500 h-1.5 rounded-full transition-all duration-500" id="kpi-todo-bar" style="width: 0%"></div>
+                    </div>
+                </div>
+                <div class="bg-brand-50 p-3 rounded-xl text-brand-600">
+                    <i class="fa-solid fa-list-check text-xl"></i>
+                </div>
+            </div>
+
+            <!-- Card 2: Document Collection -->
+            <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex items-center justify-between">
+                <div>
+                    <p class="text-xs font-semibold text-slate-500 uppercase tracking-wider">必要書類 回収率</p>
+                    <h3 class="text-2xl font-bold text-slate-800 mt-1" id="kpi-docs-pct">0%</h3>
+                    <div class="w-28 bg-slate-100 rounded-full h-1.5 mt-2">
+                        <div class="bg-emerald-500 h-1.5 rounded-full transition-all duration-500" id="kpi-docs-bar" style="width: 0%"></div>
+                    </div>
+                </div>
+                <div class="bg-emerald-50 p-3 rounded-xl text-emerald-600">
+                    <i class="fa-solid fa-file-invoice text-xl"></i>
+                </div>
+            </div>
+
+            <!-- Card 3: Expected Grant -->
+            <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex items-center justify-between">
+                <div>
+                    <p class="text-xs font-semibold text-slate-500 uppercase tracking-wider">獲得予定助成金</p>
+                    <h3 class="text-2xl font-bold text-slate-800 mt-1" id="kpi-grant-amount">最大 180 万円</h3>
+                    <p class="text-xs text-slate-500 mt-2">神奈川県奨励金 + 外国籍助成金</p>
+                </div>
+                <div class="bg-amber-50 p-3 rounded-xl text-amber-600">
+                    <i class="fa-solid fa-sack-dollar text-xl"></i>
+                </div>
+            </div>
+
+            <!-- Card 4: Main Target -->
+            <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex items-center justify-between">
+                <div>
+                    <p class="text-xs font-semibold text-slate-500 uppercase tracking-wider">建設業許可申請</p>
+                    <h3 class="text-lg font-bold text-slate-800 mt-1">3業種 ターゲット</h3>
+                    <p class="text-xs text-slate-500 mt-2">とび・内装仕上げ・解体</p>
+                </div>
+                <div class="bg-slate-50 p-3 rounded-xl text-slate-600">
+                    <i class="fa-solid fa-file-shield text-xl"></i>
+                </div>
+            </div>
+        </div>
+
+        <!-- Navigation Tabs -->
+        <div class="border-b border-slate-200 mb-6 overflow-x-auto whitespace-nowrap flex space-x-1">
+            <button onclick="switchTab('summary')" id="tab-summary" class="tab-btn px-4 py-2.5 text-sm font-medium border-b-2 border-brand-500 text-brand-600 flex items-center space-x-2">
+                <i class="fa-solid fa-chart-pie"></i>
+                <span>全体要約 & 基本方針</span>
+            </button>
+            <button onclick="switchTab('license')" id="tab-license" class="tab-btn px-4 py-2.5 text-sm font-medium border-b-2 border-transparent text-slate-500 hover:text-slate-700 hover:border-slate-300 flex items-center space-x-2">
+                <i class="fa-solid fa-gavel"></i>
+                <span>建設業許可 要件解説</span>
+            </button>
+            <button onclick="switchTab('subsidy')" id="tab-subsidy" class="tab-btn px-4 py-2.5 text-sm font-medium border-b-2 border-transparent text-slate-500 hover:text-slate-700 hover:border-slate-300 flex items-center space-x-2">
+                <i class="fa-solid fa-hand-holding-dollar"></i>
+                <span>助成金・労務戦略</span>
+            </button>
+            <button onclick="switchTab('tasks')" id="tab-tasks" class="tab-btn px-4 py-2.5 text-sm font-medium border-b-2 border-transparent text-slate-500 hover:text-slate-700 hover:border-slate-300 flex items-center space-x-2">
+                <i class="fa-solid fa-check-double"></i>
+                <span>ToDo & 必要書類</span>
+            </button>
+            <button onclick="switchTab('schedule')" id="tab-schedule" class="tab-btn px-4 py-2.5 text-sm font-medium border-b-2 border-transparent text-slate-500 hover:text-slate-700 hover:border-slate-300 flex items-center space-x-2">
+                <i class="fa-solid fa-calendar-days"></i>
+                <span>ロードマップ</span>
+            </button>
+        </div>
+
+        <!-- TAB CONTENT 1: SUMMARY -->
+        <div id="content-summary" class="tab-content block">
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <!-- Left: Core Summary -->
+                <div class="lg:col-span-2 space-y-6">
+                    <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+                        <h3 class="text-lg font-bold text-slate-900 flex items-center space-x-2 mb-4">
+                            <i class="fa-solid fa-clipboard-list text-brand-600"></i>
+                            <span>ミーティングの核心と合意事項</span>
+                        </h3>
+                        <p class="text-sm text-slate-600 leading-relaxed mb-4">
+                            2026年6月15日、岩田株式会社様（代表：岩田ひろみ様、および実務統括のご主人様、岩田智行様）と、当事務所のコンサルタント（杉山氏、実務スタッフ）による打ち合わせが行われました。
+                            本プロジェクトは、**「建設業許可の取得」**と**「助成金・労務体制の整備」**を同時に進め、約15年の業歴を持つ同社の経営基盤を強固にする包括的取り組みです。
+                        </p>
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-6">
+                            <div class="p-4 bg-sky-50 rounded-xl border border-sky-100">
+                                <h4 class="text-xs font-bold text-sky-800 uppercase tracking-wide">建設業許可</h4>
+                                <p class="text-sm font-semibold text-slate-800 mt-2">3業種をターゲット</p>
+                                <p class="text-xs text-slate-500 mt-1">とび、内装仕上げ、解体。専任技術者の要件を整理し、神奈川県庁と交渉予定。</p>
+                            </div>
+                            <div class="p-4 bg-emerald-50 rounded-xl border border-emerald-100">
+                                <h4 class="text-xs font-bold text-emerald-800 uppercase tracking-wide">助成金獲得</h4>
+                                <p class="text-sm font-semibold text-slate-800 mt-2">想定総額 180万円</p>
+                                <p class="text-xs text-slate-500 mt-1">外国人従業員（永住権）の助成金（約80万）と、神奈川県の奨励金（約100万）を推進。</p>
+                            </div>
+                            <div class="p-4 bg-indigo-50 rounded-xl border border-indigo-100">
+                                <h4 class="text-xs font-bold text-indigo-800 uppercase tracking-wide">基盤・労務整備</h4>
+                                <p class="text-sm font-semibold text-slate-800 mt-2">法改正・融資への備え</p>
+                                <p class="text-xs text-slate-500 mt-1">就業規則の作成（5万円・後払い）、雇用保険加入、G-BizIDの開通を最優先で実行。</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Company Context -->
+                    <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+                        <h3 class="text-lg font-bold text-slate-900 flex items-center space-x-2 mb-4">
+                            <i class="fa-solid fa-building text-brand-600"></i>
+                            <span>岩田株式会社様の事業背景</span>
+                        </h3>
+                        <div class="border-l-4 border-brand-500 pl-4 space-y-2">
+                            <p class="text-sm text-slate-700"><strong>設立:</strong> 2011年（約15年の信頼ある法人基盤）</p>
+                            <p class="text-sm text-slate-700"><strong>代表者:</strong> 岩田 ひろみ 様（出資額 20万円・100%株主）</p>
+                            <p class="text-sm text-slate-700"><strong>事業構成:</strong> 飲食部門（スナック経営20周年。母上から承継）および、ご主人が主導する建設部門。</p>
+                            <p class="text-sm text-slate-700"><strong>従業員体制:</strong> 5名（うち2名は永住権を持つ外国籍従業員。長く勤務）。</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right: Quick Contact & Group Line Info -->
+                <div class="space-y-6">
+                    <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+                        <h3 class="text-sm font-bold text-slate-900 uppercase tracking-wider mb-4">プロジェクト関係者</h3>
+                        <div class="space-y-4">
+                            <div class="flex items-center space-x-3">
+                                <div class="w-10 h-10 rounded-full bg-slate-100 flex items-center justify-center text-slate-600">
+                                    <i class="fa-solid fa-user-tie"></i>
+                                </div>
+                                <div>
+                                    <h4 class="text-sm font-bold text-slate-800">杉山 氏</h4>
+                                    <p class="text-xs text-slate-500">労務・事務手続き実務担当</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center space-x-3">
+                                <div class="w-10 h-10 rounded-full bg-slate-100 flex items-center justify-center text-slate-600">
+                                    <i class="fa-solid fa-users-gear"></i>
+                                </div>
+                                <div>
+                                    <h4 class="text-sm font-bold text-slate-800">専門スタッフ一同</h4>
+                                    <p class="text-xs text-slate-500">申請支援・バックオフィスサポート</p>
+                                </div>
+                            </div>
+                            <div class="border-t border-slate-100 pt-4">
+                                <div class="bg-emerald-50 text-emerald-800 p-3 rounded-xl text-xs flex items-start space-x-2">
+                                    <i class="fa-brands fa-line text-emerald-600 text-base mt-0.5"></i>
+                                    <div>
+                                        <p class="font-bold">グループLINE開設済み</p>
+                                        <p class="mt-1 text-slate-600">当事務所スタッフ一同と岩田様でLINE連携済み。写真やデータの送信はこちらで随時受け付けています。</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-brand-800 text-white p-6 rounded-2xl shadow-md relative overflow-hidden">
+                        <div class="absolute -right-8 -bottom-8 opacity-10 text-white text-9xl">
+                            <i class="fa-solid fa-shield"></i>
+                        </div>
+                        <h3 class="text-base font-bold mb-2">安全第一・法令遵守</h3>
+                        <p class="text-xs text-slate-200 leading-relaxed">
+                            知人のキャリアアップ助成金における返還トラブルのご経験から、公的資金活用へのご懸念は当然です。
+                            当事務所では、実態に合わない無理な申請は一切せず、**公明正大で持続可能な労務基盤**（雇用保険適正加入、正式な就業規則の作成等）を構築した上で適法に申請を行います。どうぞご安心ください。
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB CONTENT 2: LICENSE -->
+        <div id="content-license" class="tab-content hidden">
+            <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm mb-6">
+                <h3 class="text-lg font-bold text-slate-900 flex items-center space-x-2 mb-6">
+                    <i class="fa-solid fa-gavel text-brand-600"></i>
+                    <span>建設業許可（新規3業種）の取得要件と現状</span>
+                </h3>
+                
+                <p class="text-sm text-slate-600 mb-6">
+                    「とび・土工」「内装仕上げ」「解体」の3つの許可を狙いますが、最大の壁は**「専任技術者（専技）」**の確保です。
+                    これらを実務経験と保有資格の組み合わせでどのようにクリアするか、戦略的に進めます。
+                </p>
+
+                <!-- Requirements Map -->
+                <div class="space-y-6">
+                    <!-- Req 1: 経営業務管理責任者 (経管) -->
+                    <div class="p-5 bg-slate-50 rounded-xl border border-slate-200">
+                        <div class="flex flex-col md:flex-row md:items-center justify-between mb-4">
+                            <div class="flex items-center space-x-3">
+                                <span class="bg-brand-100 text-brand-800 text-xs font-bold px-2.5 py-1 rounded">要件 1</span>
+                                <h4 class="text-base font-bold text-slate-800">経営業務の管理責任者（経管）</h4>
+                            </div>
+                            <span class="mt-2 md:mt-0 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800 self-start">証明見込み：高</span>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+                            <div>
+                                <p class="text-slate-500 text-xs font-medium">証明対象・基準</p>
+                                <p class="text-slate-800 mt-1 font-medium">代表取締役の **岩田 ひろみ 様**</p>
+                                <p class="text-slate-600 mt-1">建設業での5年以上の経営経験の証明が必要です。</p>
+                            </div>
+                            <div>
+                                <p class="text-slate-500 text-xs font-medium">必要アクション・証明資料</p>
+                                <ul class="list-disc list-inside text-slate-600 space-y-1 mt-1">
+                                    <li>常勤性を証明：健康保険証の写し（平成30年1月交付の確認、写真送付）</li>
+                                    <li>経営実績5年分：過去5年間の工事注文書、契約書、または請求書を各年1件程度抽出</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Req 2: 専任技術者 (専技) -->
+                    <div class="p-5 bg-slate-50 rounded-xl border border-slate-200">
+                        <div class="flex flex-col md:flex-row md:items-center justify-between mb-4">
+                            <div class="flex items-center space-x-3">
+                                <span class="bg-brand-100 text-brand-800 text-xs font-bold px-2.5 py-1 rounded">要件 2</span>
+                                <h4 class="text-base font-bold text-slate-800">専任技術者（専技）※最大の検討課題</h4>
+                            </div>
+                            <span class="mt-2 md:mt-0 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-amber-100 text-amber-800 self-start">協議・資格確認中</span>
+                        </div>
+                        <p class="text-xs text-slate-500 mb-4">原則、営業所ごとに常勤の有資格者、または10年以上の実務経験者が必要です。</p>
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                            <!-- Tobu -->
+                            <div class="bg-white p-4 rounded-lg border border-slate-200">
+                                <h5 class="text-sm font-bold text-slate-800 border-b border-slate-100 pb-2">① とび・土工・コンクリート</h5>
+                                <div class="mt-3 space-y-2 text-xs">
+                                    <p class="text-slate-500"><strong>証明方法:</strong> 実務経験 or 資格</p>
+                                    <p class="text-slate-600">ご主人は「とび」で10年以上の十分な経験あり。また、お持ちの「とび資格」の適合性を確認するため、PDF/写真データを確認します。</p>
+                                </div>
+                            </div>
+                            <!-- Naisou -->
+                            <div class="bg-white p-4 rounded-lg border border-slate-200">
+                                <h5 class="text-sm font-bold text-slate-800 border-b border-slate-100 pb-2">② 内装仕上げ</h5>
+                                <div class="mt-3 space-y-2 text-xs">
+                                    <p class="text-slate-500"><strong>証明方法:</strong> 資格（確実）</p>
+                                    <p class="text-slate-600">実務経験での証明（10年）が難しいため、有資格者での証明を検討。岩田智行様、もしくはご主人の保有資格を活用します。</p>
+                                </div>
+                            </div>
+                            <!-- Kaitai -->
+                            <div class="bg-white p-4 rounded-lg border border-slate-200">
+                                <h5 class="text-sm font-bold text-slate-800 border-b border-slate-100 pb-2">③ 解体</h5>
+                                <div class="mt-3 space-y-2 text-xs">
+                                    <p class="text-slate-500"><strong>証明方法:</strong> 資格 or 実務経験</p>
+                                    <p class="text-slate-600">岩田智行様が「一級建築施工管理技士補」を保有。これが証明基準にどう該当するか、神奈川県庁と当事務所が直接協議します。</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Req 3: 目的登記の追加 -->
+                    <div class="p-5 bg-slate-50 rounded-xl border border-slate-200">
+                        <div class="flex flex-col md:flex-row md:items-center justify-between mb-4">
+                            <div class="flex items-center space-x-3">
+                                <span class="bg-brand-100 text-brand-800 text-xs font-bold px-2.5 py-1 rounded">要件 3</span>
+                                <h4 class="text-base font-bold text-slate-800">登記簿謄本の「事業目的」追加</h4>
+                            </div>
+                            <span class="mt-2 md:mt-0 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-indigo-100 text-indigo-800 self-start">議事録準備中</span>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+                            <div>
+                                <p class="text-slate-500 text-xs font-medium">現状</p>
+                                <p class="text-slate-600 mt-1">現在の会社の登記目的には「内装工事」「外装工事」はあるものの、「とび工事」「解体工事」がありません。</p>
+                            </div>
+                            <div>
+                                <p class="text-slate-500 text-xs font-medium">解決案</p>
+                                <p class="text-slate-600 mt-1">
+                                    当事務所が株主総会議事録を作成支援。岩田様が1人株主であるため決議は即日完了します。代表印を持参の上、岩田様ご自身が法務局で目的追加登記申請を行うことで実費を抑えます。
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Req 4: 財産的基礎 -->
+                    <div class="p-5 bg-slate-50 rounded-xl border border-slate-200">
+                        <div class="flex flex-col md:flex-row md:items-center justify-between mb-4">
+                            <div class="flex items-center space-x-3">
+                                <span class="bg-brand-100 text-brand-800 text-xs font-bold px-2.5 py-1 rounded">要件 4</span>
+                                <h4 class="text-base font-bold text-slate-800">財産的基礎 (500万円以上の資金証明)</h4>
+                            </div>
+                            <span class="mt-2 md:mt-0 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800 self-start">証明即時実行可能</span>
+                        </div>
+                        <p class="text-sm text-slate-600 leading-relaxed">
+                            建設業の新規許可申請には「500万円以上の資金があること」を証明する**預金残高証明書**（または通帳の写し）が必要です。
+                            「本日（6月15日）振込日があり、入金された瞬間が最も確実」とのこと。下請け企業等への送金手続き前に通帳記帳を行い、そのページの写し（スマホ写真）を速やかに送付し、その時点を基準日として証明に使用します。
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB CONTENT 3: SUBSIDY -->
+        <div id="content-subsidy" class="tab-content hidden">
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <!-- Left: Grants Detail -->
+                <div class="lg:col-span-2 space-y-6">
+                    <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+                        <h3 class="text-lg font-bold text-slate-900 flex items-center space-x-2 mb-6">
+                            <i class="fa-solid fa-coins text-brand-600"></i>
+                            <span>獲得可能な２大助成金・奨励金ロードマップ</span>
+                        </h3>
+
+                        <!-- Grant 1 -->
+                        <div class="mb-6 p-4 border border-emerald-100 bg-emerald-50/50 rounded-xl">
+                            <div class="flex justify-between items-start">
+                                <div>
+                                    <span class="px-2 py-0.5 text-xs font-semibold bg-emerald-100 text-emerald-800 rounded">本命（確度：高）</span>
+                                    <h4 class="text-base font-bold text-slate-800 mt-2">外国籍従業員（永住権保持者）に関する助成金</h4>
+                                </div>
+                                <div class="text-right">
+                                    <span class="text-lg font-bold text-emerald-700">想定 80万円</span>
+                                </div>
+                            </div>
+                            <p class="text-xs text-slate-500 mt-2">
+                                <strong>対象：</strong>岩田様に長く尽力されている外国籍従業員2名（ともに永住権所持）。
+                            </p>
+                            <p class="text-xs text-slate-600 mt-1">
+                                <strong>要件：</strong>雇用期間5年未満で見習い段階から正社員等へ登用、または規定の給与改善を行い、6ヶ月間の継続雇用後に支給申請を行います。
+                                在留カード（表裏）の写し、給与明細を精査し、当事務所が適格診断を実施します。
+                            </p>
+                        </div>
+
+                        <!-- Grant 2 -->
+                        <div class="p-4 border border-sky-100 bg-sky-50/50 rounded-xl">
+                            <div class="flex justify-between items-start">
+                                <div>
+                                    <span class="px-2 py-0.5 text-xs font-semibold bg-sky-100 text-sky-800 rounded">神奈川県地域（確度：中）</span>
+                                    <h4 class="text-base font-bold text-slate-800 mt-2">神奈川県 賃上げ・人材雇用関連奨励金</h4>
+                                </div>
+                                <div class="text-right">
+                                    <span class="text-lg font-bold text-sky-700">想定 100万円</span>
+                                </div>
+                            </div>
+                            <p class="text-xs text-slate-500 mt-2">
+                                <strong>対象：</strong>雇用保険加入従業員（週20時間以上勤務）。
+                            </p>
+                            <p class="text-xs text-slate-600 mt-1">
+                                <strong>仕組み：</strong>1回限りの申請のため、タイミングを合わせて複数の従業員をまとめるのが賢明です。
+                                ただし「全員の給与を一律で大幅に引き上げる」と、助成金額よりも人件費の持続的負担（コスト増）が上回るリスクがあります。賃金台帳をお預かりし、綿密なシミュレーションを当事務所が作成・提示します。
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- interactive Calculator -->
+                    <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+                        <h3 class="text-lg font-bold text-slate-900 flex items-center space-x-2 mb-4">
+                            <i class="fa-solid fa-calculator text-brand-600"></i>
+                            <span>助成金・昇給費用シミュレーター (簡易版)</span>
+                        </h3>
+                        <p class="text-xs text-slate-500 mb-4">昇給に伴うコストと、もらえる助成金額のバランスをシミュレーションします。</p>
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div class="space-y-4">
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-700 uppercase">昇給対象の従業員数（人）</label>
+                                    <input type="number" id="sim-employees" value="2" min="1" max="5" oninput="calcSimulation()" class="mt-1 block w-full rounded-md border-slate-300 bg-slate-50 py-1.5 px-3 shadow-sm focus:border-brand-500 focus:bg-white focus:ring-brand-500 sm:text-sm border">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-700 uppercase">時間あたりの賃上げ額</label>
+                                    <select id="sim-raise" onchange="calcSimulation()" class="mt-1 block w-full rounded-md border-slate-300 bg-slate-50 py-1.5 px-3 shadow-sm focus:border-brand-500 focus:bg-white focus:ring-brand-500 sm:text-sm border">
+                                        <option value="50">50円（奨励金：1人5万円）</option>
+                                        <option value="100" selected>100円（奨励金：1人10万円）</option>
+                                    </select>
+                                </div>
+                            </div>
+                            
+                            <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 flex flex-col justify-between">
+                                <div>
+                                    <div class="flex justify-between text-xs text-slate-500">
+                                        <span>年間追加人件費（週20時間・年1000時間換算）:</span>
+                                        <span id="sim-cost" class="font-bold text-rose-600">0円</span>
+                                    </div>
+                                    <div class="flex justify-between text-xs text-slate-500 mt-2">
+                                        <span>獲得できる賃上げ助成金/奨励金:</span>
+                                        <span id="sim-grant" class="font-bold text-emerald-600">0円</span>
+                                    </div>
+                                </div>
+                                <div class="border-t border-slate-200 pt-3 mt-3 flex justify-between items-center">
+                                    <span class="text-xs font-bold text-slate-700">実質収支 (単年度):</span>
+                                    <span id="sim-balance" class="text-sm font-extrabold">0円</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right: Infrastructure Base -->
+                <div class="space-y-6">
+                    <!-- G-BizID Status -->
+                    <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+                        <div class="flex items-center space-x-2 text-slate-900 font-bold mb-4">
+                            <i class="fa-solid fa-key text-amber-500"></i>
+                            <span>G-BizIDプライムの開通方法</span>
+                        </div>
+                        <p class="text-xs text-slate-600 leading-relaxed mb-4">
+                            公的助成金・電子申請に**「G-BizIDプライム」**は必須です。現在パスワードが不明なため、以下のどちらかで早急に対処します。
+                        </p>
+                        
+                        <div class="space-y-3">
+                            <div class="p-3 bg-slate-50 rounded-lg border border-slate-100">
+                                <h4 class="text-xs font-bold text-slate-700">パターンA：スマホでの即時認証</h4>
+                                <p class="text-[11px] text-slate-500 mt-1">マイナンバーカードと、それを読み込めるスマートフォンを使い、4桁および長い暗証番号を入力して再設定します。（Zoomで画面共有しながらサポート可能）</p>
+                            </div>
+                            <div class="p-3 bg-slate-50 rounded-lg border border-slate-100">
+                                <h4 class="text-xs font-bold text-slate-700">パターンB：郵送による申請（推奨・確実）</h4>
+                                <p class="text-[11px] text-slate-500 mt-1">
+                                    暗証番号を失念し変えられない場合、申請書に代表印を1箇所捺印し、印鑑証明書を同封して郵送。約1週間で新アカウントまたは新パスワードが発行されます。
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Work Rules Package -->
+                    <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+                        <div class="flex items-center space-x-2 text-slate-900 font-bold mb-4">
+                            <i class="fa-solid fa-file-shield text-brand-600"></i>
+                            <span>就業規則作成パッケージ</span>
+                        </div>
+                        <p class="text-xs text-slate-600 leading-relaxed mb-3">
+                            助成金申請の必須条件であり、将来的な銀行融資や人材確保にも多大な恩恵があるため、今回新規に作成します。
+                        </p>
+                        <div class="p-3 bg-slate-50 rounded-lg border border-slate-100 text-xs text-slate-600">
+                            <strong>費用：</strong> 3点セット <strong>5万円</strong>（税別）<br>
+                            <strong>支払条件：</strong> 助成金の受給が完了した段階での「後払い・精算」で合意済み。岩田様の初期金銭リスクはありません。
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB CONTENT 4: TASKS -->
+        <div id="content-tasks" class="tab-content hidden">
+            <!-- Progress Tracker Display -->
+            <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm mb-6">
+                <div class="flex flex-col md:flex-row justify-between items-start md:items-center">
+                    <div>
+                        <h3 class="text-lg font-bold text-slate-900">提出書類・ToDoリストのリアルタイム状況</h3>
+                        <p class="text-xs text-slate-500 mt-1">進捗状況は自動的にブラウザ（ローカル）へ保存されます。完了した項目はチェックを入れてください。</p>
+                    </div>
+                    <button onclick="resetAllTrackers()" class="mt-4 md:mt-0 px-3 py-1.5 text-xs text-slate-600 bg-slate-100 hover:bg-slate-200 rounded-lg font-medium transition-colors">
+                        <i class="fa-solid fa-rotate-left mr-1"></i> 進捗リセット
+                    </button>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <!-- Left: Iwata (Client) ToDo & Documents to Send -->
+                <div class="space-y-6">
+                    <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+                        <h4 class="text-base font-bold text-slate-800 mb-4 flex items-center space-x-2">
+                            <span class="bg-brand-600 text-white w-6 h-6 rounded-full text-xs flex items-center justify-center font-bold">岩</span>
+                            <span>岩田株式会社様（代表・岩田ひろみ様）のタスク</span>
+                        </h4>
+                        
+                        <p class="text-xs text-slate-500 mb-4">コンサルタント側へ提出・連携いただく必要資料と行動リストです。</p>
+
+                        <div class="space-y-3 text-sm">
+                            <div class="flex items-start p-3 bg-slate-50 hover:bg-slate-100/70 rounded-xl transition-colors">
+                                <input type="checkbox" id="todo-iwata-1" onchange="updateProgress()" class="todo-item mt-1 rounded text-brand-600 focus:ring-brand-500 h-4 w-4">
+                                <label for="todo-iwata-1" class="ml-3 text-slate-700 leading-tight">
+                                    <strong class="text-brand-700">【G-BizID】</strong> パスワードの確認、もしくは再設定手続きの実施（郵送またはスマホ）
+                                </label>
+                            </div>
+
+                            <div class="flex items-start p-3 bg-slate-50 hover:bg-slate-100/70 rounded-xl transition-colors">
+                                <input type="checkbox" id="todo-iwata-2" onchange="updateProgress()" class="todo-item mt-1 rounded text-brand-600 focus:ring-brand-500 h-4 w-4">
+                                <label for="todo-iwata-2" class="ml-3 text-slate-700 leading-tight">
+                                    <strong class="text-brand-700">【資格】</strong> ご主人様と岩田智行様の保有資格証（PDFまたはLINE写真）の送信
+                                </label>
+                            </div>
+
+                            <div class="flex items-start p-3 bg-slate-50 hover:bg-slate-100/70 rounded-xl transition-colors">
+                                <input type="checkbox" id="todo-iwata-3" onchange="updateProgress()" class="todo-item mt-1 rounded text-brand-600 focus:ring-brand-500 h-4 w-4">
+                                <label for="todo-iwata-3" class="ml-3 text-slate-700 leading-tight">
+                                    <strong class="text-brand-700">【常勤証明】</strong> 岩田ひろみ様の健康保険証（平成30年1月付近交付）の写し送信
+                                </label>
+                            </div>
+
+                            <div class="flex items-start p-3 bg-slate-50 hover:bg-slate-100/70 rounded-xl transition-colors">
+                                <input type="checkbox" id="todo-iwata-4" onchange="updateProgress()" class="todo-item mt-1 rounded text-brand-600 focus:ring-brand-500 h-4 w-4">
+                                <label for="todo-iwata-4" class="ml-3 text-slate-700 leading-tight">
+                                    <strong class="text-brand-700">【資金証明】</strong> 本日（振込日）記帳後の「500万円以上」の残高が確認できる通帳ページの写し送信
+                                </label>
+                            </div>
+
+                            <div class="flex items-start p-3 bg-slate-50 hover:bg-slate-100/70 rounded-xl transition-colors">
+                                <input type="checkbox" id="todo-iwata-5" onchange="updateProgress()" class="todo-item mt-1 rounded text-brand-600 focus:ring-brand-500 h-4 w-4">
+                                <label for="todo-iwata-5" class="ml-3 text-slate-700 leading-tight">
+                                    <strong class="text-brand-700">【実績資料】</strong> 経営経験5年分の証明用「各年1件程度の契約書・注文書・請求書」の抽出
+                                </label>
+                            </div>
+
+                            <div class="flex items-start p-3 bg-slate-50 hover:bg-slate-100/70 rounded-xl transition-colors">
+                                <input type="checkbox" id="todo-iwata-6" onchange="updateProgress()" class="todo-item mt-1 rounded text-brand-600 focus:ring-brand-500 h-4 w-4">
+                                <label for="todo-iwata-6" class="ml-3 text-slate-700 leading-tight">
+                                    <strong class="text-brand-700">【外国籍資料】</strong> 対象外国籍従業員2名様の在留カード（表裏）の写し送信
+                                </label>
+                            </div>
+
+                            <div class="flex items-start p-3 bg-slate-50 hover:bg-slate-100/70 rounded-xl transition-colors">
+                                <input type="checkbox" id="todo-iwata-7" onchange="updateProgress()" class="todo-item mt-1 rounded text-brand-600 focus:ring-brand-500 h-4 w-4">
+                                <label for="todo-iwata-7" class="ml-3 text-slate-700 leading-tight">
+                                    <strong class="text-brand-700">【給与関係】</strong> 直近の賃金台帳、および過去1件分の給料明細（写真またはPDF）の送信
+                                </label>
+                            </div>
+
+                            <div class="flex items-start p-3 bg-slate-50 hover:bg-slate-100/70 rounded-xl transition-colors">
+                                <input type="checkbox" id="todo-iwata-8" onchange="updateProgress()" class="todo-item mt-1 rounded text-brand-600 focus:ring-brand-500 h-4 w-4">
+                                <label for="todo-iwata-8" class="ml-3 text-slate-700 leading-tight">
+                                    <strong class="text-brand-700">【基本資料】</strong> 会社の現行定款、および直近決算書のデータ共有
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right: Consultant ToDo -->
+                <div class="space-y-6">
+                    <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+                        <h4 class="text-base font-bold text-slate-800 mb-4 flex items-center space-x-2">
+                            <span class="bg-slate-700 text-white w-6 h-6 rounded-full text-xs flex items-center justify-center font-bold">コ</span>
+                            <span>コンサルタント側（杉山氏）のタスク</span>
+                        </h4>
+                        <p class="text-xs text-slate-500 mb-4">岩田様から共有された情報を基に、専門スタッフが遂行する業務です。</p>
+
+                        <div class="space-y-3 text-sm">
+                            <div class="flex items-start p-3 bg-slate-50 hover:bg-slate-100/70 rounded-xl transition-colors">
+                                <input type="checkbox" id="todo-con-1" onchange="updateProgress()" class="todo-item mt-1 rounded text-brand-600 focus:ring-brand-500 h-4 w-4">
+                                <label for="todo-con-1" class="ml-3 text-slate-700 leading-tight">
+                                    <strong class="text-slate-800">【分析】</strong> 資格証・実務実績を確認し、専任技術者の最適な選定ルートを確定
+                                </label>
+                            </div>
+
+                            <div class="flex items-start p-3 bg-slate-50 hover:bg-slate-100/70 rounded-xl transition-colors">
+                                <input type="checkbox" id="todo-con-2" onchange="updateProgress()" class="todo-item mt-1 rounded text-brand-600 focus:ring-brand-500 h-4 w-4">
+                                <label for="todo-con-2" class="ml-3 text-slate-700 leading-tight">
+                                    <strong class="text-slate-800">【協議】</strong> 3業種（とび、内装仕上げ、解体）の同時申請可否について神奈川県庁と折衝
+                                </label>
+                            </div>
+
+                            <div class="flex items-start p-3 bg-slate-50 hover:bg-slate-100/70 rounded-xl transition-colors">
+                                <input type="checkbox" id="todo-con-3" onchange="updateProgress()" class="todo-item mt-1 rounded text-brand-600 focus:ring-brand-500 h-4 w-4">
+                                <label for="todo-con-3" class="ml-3 text-slate-700 leading-tight">
+                                    <strong class="text-slate-800">【書類作成】</strong> 事業目的の追加登記のための「株主総会議事録」および「委任状」の起草・提示
+                                </label>
+                            </div>
+
+                            <div class="flex items-start p-3 bg-slate-50 hover:bg-slate-100/70 rounded-xl transition-colors">
+                                <input type="checkbox" id="todo-con-4" onchange="updateProgress()" class="todo-item mt-1 rounded text-brand-600 focus:ring-brand-500 h-4 w-4">
+                                <label for="todo-con-4" class="ml-3 text-slate-700 leading-tight">
+                                    <strong class="text-slate-800">【分析】</strong> 賃金台帳をベースに「人件費増加」vs「助成金獲得」の利益・コストバランスを試算
+                                </label>
+                            </div>
+
+                            <div class="flex items-start p-3 bg-slate-50 hover:bg-slate-100/70 rounded-xl transition-colors">
+                                <input type="checkbox" id="todo-con-5" onchange="updateProgress()" class="todo-item mt-1 rounded text-brand-600 focus:ring-brand-500 h-4 w-4">
+                                <label for="todo-con-5" class="ml-3 text-slate-700 leading-tight">
+                                    <strong class="text-slate-800">【就業規則】</strong> 助成金要件および岩田様の現状（飲食・建設2部門）に合わせた就業規則を策定
+                                </label>
+                            </div>
+
+                            <div class="flex items-start p-3 bg-slate-50 hover:bg-slate-100/70 rounded-xl transition-colors">
+                                <input type="checkbox" id="todo-con-6" onchange="updateProgress()" class="todo-item mt-1 rounded text-brand-600 focus:ring-brand-500 h-4 w-4">
+                                <label for="todo-con-6" class="ml-3 text-slate-700 leading-tight">
+                                    <strong class="text-slate-800">【申請代行】</strong> 各種助成金、および神奈川県の賃上げ奨励金（想定100万）の申請資料一式の作成
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB CONTENT 5: SCHEDULE -->
+        <div id="content-schedule" class="tab-content hidden">
+            <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+                <h3 class="text-lg font-bold text-slate-900 flex items-center space-x-2 mb-8">
+                    <i class="fa-solid fa-route text-brand-600"></i>
+                    <span>プロジェクト完了までのロードマップ</span>
+                </h3>
+
+                <!-- Timeline components -->
+                <div class="relative border-l-2 border-slate-200 ml-4 md:ml-32 space-y-8">
+                    
+                    <!-- Phase 1 -->
+                    <div class="relative">
+                        <!-- Left-side date (MD screen and up) -->
+                        <div class="hidden md:block absolute -left-32 text-right w-24">
+                            <span class="text-xs font-bold text-brand-600">6月中旬〜下旬</span>
+                            <p class="text-[10px] text-slate-400">現在地</p>
+                        </div>
+                        <div class="absolute -left-1.5 top-1 w-3.5 h-3.5 rounded-full bg-brand-500 border-4 border-white shadow"></div>
+                        <div class="ml-6">
+                            <h4 class="text-sm font-bold text-slate-800">第一段階: 基礎データ収集 ＆ G-Biz ID再設定</h4>
+                            <p class="text-xs text-slate-500 mt-1 md:hidden">予定時期: 6月中旬〜下旬</p>
+                            <p class="text-xs text-slate-600 mt-2">
+                                保有資格の整合性確認、残高証明や経管の5年実務経験資料（請求書等）の回収、G-BizIDのパスワードを再設定して申請基盤を作ります。
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Phase 2 -->
+                    <div class="relative">
+                        <div class="hidden md:block absolute -left-32 text-right w-24">
+                            <span class="text-xs font-bold text-slate-500">7月上旬</span>
+                        </div>
+                        <div class="absolute -left-1.5 top-1 w-3.5 h-3.5 rounded-full bg-slate-300 border-4 border-white shadow"></div>
+                        <div class="ml-6">
+                            <h4 class="text-sm font-bold text-slate-800">第二段階: 事業目的変更登記 ＆ 神奈川県庁協議</h4>
+                            <p class="text-xs text-slate-500 mt-1 md:hidden">予定時期: 7月上旬</p>
+                            <p class="text-xs text-slate-600 mt-2">
+                                法務局へ「とび」「解体」の事業目的追加を申請（約1週間）。並行して、当事務所が神奈川県庁と専任技術者の3業種における適用可能性の最終協議を行います。
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Phase 3 -->
+                    <div class="relative">
+                        <div class="hidden md:block absolute -left-32 text-right w-24">
+                            <span class="text-xs font-bold text-slate-500">7月中旬〜下旬</span>
+                        </div>
+                        <div class="absolute -left-1.5 top-1 w-3.5 h-3.5 rounded-full bg-slate-300 border-4 border-white shadow"></div>
+                        <div class="ml-6">
+                            <h4 class="text-sm font-bold text-slate-800">第三段階: 就業規則作成 ＆ 建設業許可の本申請</h4>
+                            <p class="text-xs text-slate-500 mt-1 md:hidden">予定時期: 7月中旬〜下旬</p>
+                            <p class="text-xs text-slate-600 mt-2">
+                                助成金要件を満たした就業規則の作成（5万円後払い）。建設業許可申請書を神奈川県に提出。
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Phase 4 -->
+                    <div class="relative">
+                        <div class="hidden md:block absolute -left-32 text-right w-24">
+                            <span class="text-xs font-bold text-slate-500">8月〜10月</span>
+                        </div>
+                        <div class="absolute -left-1.5 top-1 w-3.5 h-3.5 rounded-full bg-slate-300 border-4 border-white shadow"></div>
+                        <div class="ml-6">
+                            <h4 class="text-sm font-bold text-slate-800">第四段階: 建設業許可取得 ＆ 雇用保険適正加入</h4>
+                            <p class="text-xs text-slate-500 mt-1 md:hidden">予定時期: 8月〜10月</p>
+                            <p class="text-xs text-slate-600 mt-2">
+                                許可が認可され交付（目安）。飲食部門等のスタッフを含めた雇用保険体制を整備し、助成金の「賃上げ＆正社員化プラン」を正式スタートします。
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Phase 5 -->
+                    <div class="relative">
+                        <div class="hidden md:block absolute -left-32 text-right w-24">
+                            <span class="text-xs font-bold text-slate-500">2027年1月〜3月</span>
+                        </div>
+                        <div class="absolute -left-1.5 top-1 w-3.5 h-3.5 rounded-full bg-slate-300 border-4 border-white shadow"></div>
+                        <div class="ml-6">
+                            <h4 class="text-sm font-bold text-slate-800">第五段階: 各種助成金・奨励金の受給開始（順次入金）</h4>
+                            <p class="text-xs text-slate-500 mt-1 md:hidden">予定時期: 2027年1月〜3月</p>
+                            <p class="text-xs text-slate-600 mt-2">
+                                神奈川県奨励金（100万円目安）や外国籍助成金（80万円目安）が順次決定・口座に入金されます。この段階で、就業規則作成費用などのご精算を行います。
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 text-slate-400 py-6 mt-12 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-xs">
+            <p>© 2026 岩田株式会社 - 建設業許可 ＆ 助成金プロジェクト進行管理ポータル</p>
+            <p class="mt-1 text-slate-600">本ポータルは岩田株式会社様とコンサルタント間の情報共有を効率化するためのものです。無断転載・複製を禁じます。</p>
+        </div>
+    </footer>
+
+    <script>
+        // LocalStorage logic for tracking state
+        function saveState() {
+            const items = document.querySelectorAll('.todo-item');
+            const state = {};
+            items.forEach(item => {
+                state[item.id] = item.checked;
+            });
+            localStorage.setItem('iwata_dashboard_todo_state_v1', JSON.stringify(state));
+        }
+
+        function loadState() {
+            const saved = localStorage.getItem('iwata_dashboard_todo_state_v1');
+            if (saved) {
+                const state = JSON.parse(saved);
+                Object.keys(state).forEach(id => {
+                    const el = document.getElementById(id);
+                    if (el) el.checked = state[id];
+                });
+            }
+            updateProgress();
+        }
+
+        function resetAllTrackers() {
+            if (confirm('すべての進捗チェックをリセットしてもよろしいですか？')) {
+                const items = document.querySelectorAll('.todo-item');
+                items.forEach(item => item.checked = false);
+                saveState();
+                updateProgress();
+            }
+        }
+
+        // Tab Switcher
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('block'));
+            document.getElementById('content-' + tabId).classList.remove('hidden');
+            document.getElementById('content-' + tabId).classList.add('block');
+
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('border-brand-500', 'text-brand-600');
+                btn.classList.add('border-transparent', 'text-slate-500');
+            });
+            document.getElementById('tab-' + tabId).classList.add('border-brand-500', 'text-brand-600');
+            document.getElementById('tab-' + tabId).classList.remove('border-transparent', 'text-slate-500');
+        }
+
+        // Update indicators
+        function updateProgress() {
+            // Count Client tasks
+            const clientTotal = 8;
+            let clientChecked = 0;
+            for(let i=1; i<=8; i++) {
+                if(document.getElementById(`todo-iwata-${i}`)?.checked) clientChecked++;
+            }
+
+            // Count Consultant tasks
+            const conTotal = 6;
+            let conChecked = 0;
+            for(let i=1; i<=6; i++) {
+                if(document.getElementById(`todo-con-${i}`)?.checked) conChecked++;
+            }
+
+            const total = clientTotal + conTotal;
+            const checkedTotal = clientChecked + conChecked;
+            const pct = Math.round((checkedTotal / total) * 100);
+            
+            // Client documents progress
+            // (iwata-2 to iwata-8 are document-related items)
+            const docItems = [2, 3, 4, 5, 6, 7, 8];
+            let docChecked = 0;
+            docItems.forEach(num => {
+                if(document.getElementById(`todo-iwata-${num}`)?.checked) docChecked++;
+            });
+            const docPct = Math.round((docChecked / docItems.length) * 100);
+
+            // Update UI elements
+            document.getElementById('kpi-todo-pct').innerText = `${pct}%`;
+            document.getElementById('kpi-todo-bar').style.width = `${pct}%`;
+
+            document.getElementById('kpi-docs-pct').innerText = `${docPct}%`;
+            document.getElementById('kpi-docs-bar').style.width = `${docPct}%`;
+
+            saveState();
+        }
+
+        // Subsidy Calculator implementation
+        function calcSimulation() {
+            const employees = parseInt(document.getElementById('sim-employees').value) || 0;
+            const raise = parseInt(document.getElementById('sim-raise').value) || 0;
+            
+            // 1 person works approx 1000 hours/year on a 20h/week basis
+            const yearlyHours = 1000;
+            const cost = employees * raise * yearlyHours;
+            
+            // Subsidy payout: 50 yen raise = 50,000/person; 100 yen raise = 100,000/person
+            const grantPerPerson = raise === 50 ? 50000 : 100000;
+            const grant = employees * grantPerPerson;
+            const balance = grant - cost;
+
+            document.getElementById('sim-cost').innerText = `${cost.toLocaleString()} 円`;
+            document.getElementById('sim-grant').innerText = `${grant.toLocaleString()} 円`;
+            
+            const balEl = document.getElementById('sim-balance');
+            if (balance >= 0) {
+                balEl.innerText = `+${balance.toLocaleString()} 円 (黒字)`;
+                balEl.className = 'text-sm font-extrabold text-emerald-600';
+            } else {
+                balEl.innerText = `${balance.toLocaleString()} 円 (赤字負担)`;
+                balEl.className = 'text-sm font-extrabold text-rose-600';
+            }
+        }
+
+        // Initial setup on window load
+        window.onload = function() {
+            loadState();
+            calcSimulation();
+        };
+    </script>
+</body>
+</html>

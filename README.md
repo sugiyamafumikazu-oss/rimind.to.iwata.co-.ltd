@@ -1,0 +1,1 @@
+# rimind.to.iwata.co-.ltd
